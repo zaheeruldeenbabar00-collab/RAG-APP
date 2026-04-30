@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuickChat UI
 
-## Getting Started
+A polished, responsive chat interface built with Next.js, Tailwind CSS, and OpenAI streaming.
 
-First, run the development server:
+## Features
+
+- Streaming AI responses via Server-Sent Events (token-by-token rendering)
+- Local message history (`{ role, content }[]`) in client state
+- Markdown rendering for assistant output (including tables and code blocks)
+- Automatic scroll-to-bottom while new tokens arrive
+- Personality switcher using configurable system prompts
+- Document-first chat flow: upload PDF/DOCX/TXT/MD/CSV, then ask questions about it
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Add your OpenAI key to `.env.local`:
+
+```bash
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+## Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How to use
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Upload a supported document in the upload section.
+2. Wait for it to show as loaded.
+3. Ask questions in chat; responses are grounded in uploaded content.
 
-## Learn More
+## Core Files
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/page.tsx` - Chat UI composition and streaming client logic
+- `app/api/chat/route.ts` - OpenAI streaming endpoint that emits SSE chunks
+- `app/api/document/route.ts` - Document parser endpoint (PDF/DOCX/text)
+- `app/components/ChatWindow.tsx` - Message rendering and auto-scroll
+- `app/components/SettingsPanel.tsx` - Personality toggle UI
+- `app/types/chat.ts` - Shared chat-related types
